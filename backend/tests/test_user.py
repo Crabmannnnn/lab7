@@ -14,7 +14,7 @@ os.environ.setdefault("DB_PORT", "5432")
 os.environ.setdefault("DB_NAME", "devopsLabs")
 
 import user_backend.db as db_module
-from user_backend.main import app
+from user_backend.__main__ import app
 from user_backend.models.user import User
 
 test_engine = create_engine(
