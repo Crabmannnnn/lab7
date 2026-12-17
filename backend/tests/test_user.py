@@ -31,7 +31,7 @@ User.metadata.create_all(bind=test_engine)
 
 client = TestClient(app)
 
-BASE_URL = "/api/v1/user"
+BASE_URL = "/api/v1/users"
 
 
 @pytest.fixture(autouse=True)
