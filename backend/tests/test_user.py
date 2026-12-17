@@ -13,7 +13,7 @@ os.environ.setdefault("DB_PASSWORD", "postgres")
 os.environ.setdefault("DB_PORT", "5432")
 os.environ.setdefault("DB_NAME", "devopsLabs")
 
-import user_backend.db as db_module
+import user_backend.db.session as db_session
 from user_backend.__main__ import app
 from user_backend.models.user import User
 
@@ -24,8 +24,8 @@ test_engine = create_engine(
 )
 TestSession = sessionmaker(autocommit=False, autoflush=False, bind=test_engine)
 
-db_module.engine = test_engine
-db_module._session = TestSession
+db_session.engine = test_engine
+db_session._session = TestSession
 
 User.metadata.create_all(bind=test_engine)
 
