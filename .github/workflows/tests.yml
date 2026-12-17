@@ -25,5 +25,6 @@ jobs:
 
       - name: Run All Tests
         working-directory: backend
-        export PYTHONPATH="$PWD/src:$PYTHONPATH"
-        run: pdm run pytest tests/ -v
+        run: |
+          export PYTHONPATH="$PWD/src:$PYTHONPATH"
+          pdm run pytest tests/ -v
