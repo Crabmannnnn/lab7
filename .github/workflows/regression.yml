@@ -25,4 +25,5 @@ jobs:
 
       - name: Run Regression Tests
         working-directory: backend
+        export PYTHONPATH="$PWD/src:$PYTHONPATH"
         run: pdm run pytest tests/test_user.py -v
