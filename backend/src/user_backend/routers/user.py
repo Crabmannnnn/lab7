@@ -44,7 +44,7 @@ async def get_users():
                 male=user.male
             ))
 
-    return users
+    return 0
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=int)
@@ -60,7 +60,7 @@ async def create_user(data: CreateUser):
         db.commit()
         user_id = user.id
 
-    return user_id
+    return 0
 
 
 @router.put(
